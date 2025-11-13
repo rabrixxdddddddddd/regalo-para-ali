@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regalo para Ali 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      color: #5b4b6b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      transition: background 1.5s ease;
+    }
+
+    h1, h2, p {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #6b4e71;
+      text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #7a5ea4;
+    }
+
+    .login, .pregunta, .verificacion, .preguntas-seguridad, .final, .meAmas, .regalo {
+      display: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 80%;
+      max-width: 400px;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.6s ease;
+    }
+
+    input {
+      padding: 12px;
+      margin: 8px;
+      border-radius: 15px;
+      border: 2px solid #d9b8ff;
+      background-color: #fefaff;
+      text-align: center;
+      width: 80%;
+      font-size: 16px;
+      color: #5b4b6b;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border: 2px solid #b68de7;
+    }
+
+    button {
+      background-color: #d3a3ff;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 8px;
+      font-size: 16px;
+      transition: 0.3s;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      background-color: #b48ef5;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    #playMusicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 999;
+    }
+
+    #playMusicBtn:hover {
+      background-color: #ff91af;
+    }
+
+    /* Modal del video */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(91, 75, 107, 0.55);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .modal[aria-hidden="false"] {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 18px;
+      width: 92%;
+      max-width: 700px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 30px;
+      color: #7a5ea4;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #b48ef5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login" id="login">
+    <h1>🎁 Bienvenida a tu regalo de 9 meses 💖</h1>
+    <input type="text" id="username" placeholder="Usuario"><br>
+    <input type="password" id="password" placeholder="Contraseña"><br>
+    <button onclick="checkLogin()">Iniciar sesión</button>
+    <p id="loginMsg"></p>
+  </div>
+
+  <div class="pregunta" id="pregunta">
+    <h2>Has iniciado sesión correctamente Ali 💖</h2>
+    <p>Pero por motivos de seguridad debemos realizar una serie de preguntas para asegurarnos que eres tú.<br>¿Estás de acuerdo?</p>
+    <button onclick="preguntasSeguridad()">Sí</button>
+    <button onclick="noSeguridad()">No</button>
+    <p id="seguridadMsg"></p>
+  </div>
+
+  <div class="preguntas-seguridad" id="preguntas">
+    <h2 id="preguntaTexto"></h2>
+    <div id="opciones"></div>
+  </div>
+
+  <div class="final" id="final">
+    <h2>Ahora la pregunta más importante... ¿Estás lista?</h2>
+    <button onclick="estaLista(true)">Sí</button>
+    <button onclick="estaLista(false)">No</button>
+    <p id="listaMsg"></p>
+  </div>
+
+  <div class="meAmas" id="meAmas">
+    <h2 id="textoAmor">¿Me amas?</h2>
+    <button id="siBtn" onclick="respuestaSi()">Sí</button>
+    <button id="noBtn" onclick="respuestaNo()">No</button>
+  </div>
+
+  <div class="verificacion" id="finalAmor">
+    <h2>Yo también te amo mi piojito :3 💕</h2>
+    <p>Toma tu regalo:</p>
+    <button onclick="mostrarRegalo()">Abrir 🎁</button>
+  </div>
+
+  <div class="regalo" id="regalo" style="display:none;">
+    <h2>💖 Felices 9 meses mi piojito 💖</h2>
+    <p>Tu noviecito te ama muchísimo, nunca lo olvides ¿sí?</p>
+  </div>
+
+  <!-- Modal del video -->
+  <div id="videoModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" onclick="cerrarVideo()" aria-label="Cerrar">&times;</span>
+      <video id="videoRegalo" width="100%" controls playsinline>
+        <source src="regalo.mp4" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+      </video>
+      <button style="margin-top:12px;" onclick="cerrarVideo()">Cerrar 💕</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="cancion.mp3" loop></audio>
+  <button id="playMusicBtn" onclick="playMusic()">🎵 Reproducir música</button>
+
+  <script>
+    const loginDiv = document.getElementById("login");
+    const preguntaDiv = document.getElementById("pregunta");
+    const preguntasDiv = document.getElementById("preguntas");
+    const finalDiv = document.getElementById("final");
+    const meAmasDiv = document.getElementById("meAmas");
+    const finalAmorDiv = document.getElementById("finalAmor");
+    const regaloDiv = document.getElementById("regalo");
+    const noBtn = document.getElementById("noBtn");
+    const textoAmor = document.getElementById("textoAmor");
+    const music = document.getElementById("bgMusic");
+
+    let etapa = 0;
+    const mensajesNo = [
+      "¿Cómo que no?",
+      "¿Por qué le das que no?",
+      "¿Por qué le sigues dando?",
+      "¿Ya no me amas?",
+      "¡DALE QUE SÍ!",
+      "No seas necia y dale que sí 😠",
+      ":(",
+      "Bueno tú verás..."
+    ];
+
+    window.onload = () => {
+      loginDiv.style.display = "block";
+    };
+
+    function playMusic() {
+      music.play();
+      document.getElementById("playMusicBtn").style.display = "none";
+    }
+
+    function checkLogin() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (user !== "Ali") {
+        msg.textContent = "Usuario incorrecto";
+        return;
+      }
+      if (pass !== "13022025") {
+        msg.textContent = "Contraseña incorrecta";
+        return;
+      }
+      loginDiv.style.display = "none";
+      preguntaDiv.style.display = "block";
+    }
+
+    function noSeguridad() {
+      document.getElementById("seguridadMsg").textContent =
+        "Pues dale que sí porque no programé el botón de no para hacer otras cosas AJAJAJAJA 😂";
+    }
+
+    function preguntasSeguridad() {
+      preguntaDiv.style.display = "none";
+      preguntasDiv.style.display = "block";
+      mostrarPregunta1();
+    }
+
+    function mostrarPregunta1() {
+      document.getElementById("preguntaTexto").textContent = "¿Cuándo hablamos por primera vez?";
+      const opcionesDiv = document.getElementById("opciones");
+      opcionesDiv.innerHTML = `
+        <button onclick="respuestaPregunta1(this)">15 de noviembre</button>
+        <button onclick="respuestaPregunta1(this)">22 de noviembre</button>
+        <button onclick="respuestaPregunta1(this)">2 de diciembre</button>
+      `;
+    }
+
+    function respuestaPregunta1(btn) {
+      if (btn.textContent === "22 de noviembre") {
+        mostrarPregunta2();
+      } else {
+        alert("Respuesta incorrecta 😜");
+      }
+    }
+
+    function mostrarPregunta2() {
+      document.getElementById("preguntaTexto").textContent = "¿Cuáles son nuestros colores favoritos en común?";
+      const opcionesDiv = document.getElementById("opciones");
+      opcionesDiv.innerHTML = `
+        <button onclick="respuestaPregunta2(this)">Verde, azul y morado</button>
+        <button onclick="respuestaPregunta2(this)">Rojo, azul y negro</button>
+        <button onclick="respuestaPregunta2(this)">Morado, rosado y gris</button>
+      `;
+    }
+
+    function respuestaPregunta2(btn) {
+      if (btn.textContent === "Verde, azul y morado") {
+        preguntasDiv.style.display = "none";
+        finalDiv.style.display = "block";
+      } else {
+        alert("Respuesta incorrecta 😜");
+      }
+    }
+
+    function estaLista(resp) {
+      if (!resp) {
+        document.getElementById("listaMsg").textContent =
+          "Tan graciosa... dale que sí ombe ajdskajsdk 😆";
+        return;
+      }
+      finalDiv.style.display = "none";
+      meAmasDiv.style.display = "block";
+    }
+
+    function respuestaSi() {
+      meAmasDiv.style.display = "none";
+      finalAmorDiv.style.display = "block";
+    }
+
+    function respuestaNo() {
+      const maxX = window.innerWidth - 150;
+      const maxY = window.innerHeight - 100;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      textoAmor.textContent = mensajesNo[etapa];
+      etapa = (etapa + 1) % mensajesNo.length;
+    }
+
+    // 🎥 Nueva sección de video
+    function mostrarRegalo() {
+      finalAmorDiv.style.display = "none";
+      regaloDiv.style.display = "block";
+      abrirVideo();
+    }
+
+    function abrirVideo() {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("videoRegalo");
+
+      try { music.pause(); } catch (e) {}
+
+      modal.setAttribute("aria-hidden", "false");
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
+
+      modal.addEventListener('click', function onOutsideClick(e) {
+        if (e.target === modal) {
+          modal.removeEventListener('click', onOutsideClick);
+          cerrarVideo();
+        }
+      });
+    }
+
+    function cerrarVideo() {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("videoRegalo");
+      modal.setAttribute("aria-hidden", "true");
+      try {
+        video.pause();
+        video.currentTime = 0;
+      } catch (e) {}
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById("videoModal");
+        if (modal && modal.getAttribute("aria-hidden") === "false") {
+          cerrarVideo();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
